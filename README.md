@@ -1,2 +1,30 @@
-# christmas-kitchen
-Christmas Kitchen - Interactive Cooking Assistant
+# Christmas Kitchen — Beta 4.1 (functional prototype)
+
+This is a development and rehearsal release, **not a validated final Christmas Day timetable**. It preserves the original menu, 13 recipe cards and package assumptions, with 98 individual tasks (9 Eve preparations and 89 day tasks) and 327 synthetic British-English MP3 clips. There is no microphone, personal recording or live speech synthesis.
+
+## Test first
+- Open `Christmas_Kitchen_Beta4.html` (standalone companion) in a full browser, or host the contents of this folder as a static site. For iPhone, HTTPS Safari is preferred over the ChatGPT or Files preview.
+- Select Start isolated rehearsal. The clock starts at 08:45 on a simulated Christmas Day, with Eve preparation initially complete. Next event advances to the next due event; 30× advances the clock. While paused, confirming a task advances the simulated clock by its estimated active duration. More → Simulate all Eve prep outstanding tests carry-over. Rehearsal is separate from real saved progress.
+- More → Test sound now, then 5-second alarm test. Confirm only if heard. Enable screen wake lock; keep the device on power, visible and unlocked. Use independent native alarms for critical checks. Browser autoplay, device speaker, offline installation and lock-screen behaviour still need physical iPhone validation.
+- Use Plan for blocked dependencies, original task information and calculated forecast. Use Ready / held for holding checks. Omit an unsafe dish rather than serving it. A timer is never a doneness or temperature sensor.
+- A late start or extension changes dependent alarms, not unrelated cooking durations. Snoozing changes only reminder time. The live screen keeps a started/selected task visible until completion; higher-priority alerts appear in the queue.
+
+## Host on GitHub Pages
+1. Create a public repository (e.g. `christmas-kitchen`). **Extract this ZIP locally**; upload the contents, including `audio/` and `icons/`, to the repository root, not the ZIP itself. GitHub Desktop or a git client is easier for hundreds of files. No private information should be uploaded.
+2. Settings → Pages → Deploy from a branch → main → / (root) → Save.
+3. Open the published HTTPS URL in Safari. Test audio immediately and after a delay. Add to Home Screen if desired.
+4. Once cache installation completes, close/reopen in Airplane Mode and test audio. A service worker and manifest are provided, but offline caching and update behaviour have not been end-to-end tested in iOS. Do not publish updates while cooking. GitHub Pages does not guarantee background alarms.
+
+## Known limitations / testing priorities
+- Nominal single-cook forecast starts at 08:45 and finishes **15:07** with Eve prep completed, or **15:34** with none completed. These are indicative simulations assuming successful doneness checks and chilled arrival, excluding additional cooking, periodic holding checks and unplanned delays. Target remains 14:45. The timeline is deliberately not presented as achievable until optimised and rehearsed. Early turkey roasting (planned 10:25) necessitates verified safe hot holding; foil is not a validated holding method. Confirm physical tray space, actual product instructions, delivery timing and safe holding equipment before use.
+- Preheat temperature and food readiness are manually confirmed. The oven model assumes both stuffing dishes fit alongside each other and the gammon/pigs fit separate bottom shelf positions. Hob rings are not individually tracked or reserved; active-work forecast is a greedy single-cook estimate, not a globally optimal scheduler. Do not leave attended frying unattended. The reheating times are provisional.
+- Audio uses properly encoded combined default location chime + instruction clips, with separate playback for tone overrides and grouped reminders. All assets are pre-generated; device audio compatibility remains a test item. Audio diagnostics confirm playback events, not physical audibility.
+- Escalation, grouping, holding prompts, UI final assembly and recovery are first-pass implementations. They require full rehearsal. Grouping only combines already-due compatible alarms, not premature interventions. Manual oven reassignment, arbitrary custom task insertion, full background alarms, state import and permanent cross-device sync are not implemented. Undo history is session-local; real progress and event records are localStorage-based. No new version activation during cooking has been verified. The live view fits tested mobile size; smaller screens/large text/landscape require testing. Explicit extra cooking is not a guarantee of readiness.
+- Food safety: follow actual label and UK Food Standards Agency guidance at https://www.food.gov.uk/safety-hygiene/cooking-your-food and https://www.food.gov.uk/business-guidance/hot-holding . Confirm meat at 70°C for 2 min or 75°C for 30 sec; suitable hot holding at ≥63°C. Uncertain or unsafe food must not be served. Do not reheat twice.
+
+## Source files
+`engine.js` dependency and state logic; `data.json` editable task data; `data.js` generated browser version (regenerate from JSON when editing); `app.js` UI/audio; `styles.css`; `audio/` pre-generated MP3s; `manifest.webmanifest`; `sw.js`; `icons/`; `test-engine.cjs` automated assertions. `backup.html` is a separate printable baseline schedule, not an optimised guaranteed plan.
+
+## Tests run
+- 12 engine assertions passed (acyclic dependency graph, actual-start shifts, extensions, shelf release, turning without finish shift, hot/chilled arrival, unsafe blocking, broccoli space, prep carry-over, holding checks, service-target recalculation, premature-check rejection).
+- Standalone mobile Chromium, 390 × 844, autoplay permitted: launch, rehearsal advance, undo, no scrolling on tested current-task screen, immediate MP3 playback, delayed MP3 playback after queue fix, no JS errors. Native iOS and hosted PWA remain untested. Local HTTP server was blocked by the execution environment, so browser test used embedded standalone page.
