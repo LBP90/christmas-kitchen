@@ -1,1 +1,42 @@
-<!DOCTYPE html><html lang="en-GB"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#163e32"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/icon-192.png"><link rel="stylesheet" href="styles.css"><title>Christmas Kitchen · Beta 4</title></head><body><header><span class="brand">Christmas Kitchen <small>B4.1</small></span><span id="clock">--:--</span></header><div id="status" role="status"></div><main id="main"></main><nav id="nav" aria-label="Main navigation"><button data-view="live">Live</button><button data-view="plan">Plan</button><button data-view="ovens">Ovens</button><button data-view="recipes">Recipes</button><button data-view="settings">More</button></nav><dialog id="modal"><div id="modalbody"></div><button class="wide" id="closemodal">Close</button></dialog><audio id="player" preload="auto"></audio><script src="engine.js"></script><script src="data.js"></script><script src="app.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#173e32">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+<title>Christmas Kitchen · Beta 5</title>
+</head>
+<body>
+<header>
+  <span class="brand">Christmas Kitchen <small>B5.0</small></span>
+  <time id="clock" aria-label="Current clock">--:--</time>
+</header>
+<div id="status"></div><div id="feedback" role="status" aria-live="polite" hidden></div>
+<div id="alert-strip" class="alert-strip" hidden></div>
+<div id="announce" class="sr" role="status" aria-live="polite" aria-atomic="true"></div>
+<main id="main" tabindex="-1" aria-label="Current screen"></main>
+<section id="audio-bar" class="audio-bar" aria-label="Audio controls" hidden></section>
+<nav id="nav" aria-label="Main navigation">
+  <button data-view="live"><span class="nav-symbol" aria-hidden="true">◉</span>Live</button>
+  <button data-view="plan"><span class="nav-symbol" aria-hidden="true">☷</span>Plan</button>
+  <button data-view="ovens"><span class="nav-symbol" aria-hidden="true">▤</span>Ovens</button>
+  <button data-view="recipes"><span class="nav-symbol" aria-hidden="true">▱</span>Recipes</button>
+  <button data-view="settings"><span class="nav-symbol" aria-hidden="true">⋯</span>More</button>
+</nav>
+<dialog id="modal" aria-label="Task details">
+  <div id="modal-alert" class="alert-strip" hidden></div>
+  <div id="modalbody"></div>
+  <section id="modal-audio" class="audio-bar" aria-label="Audio controls in details" hidden></section>
+  <button class="wide" id="closemodal">Close</button>
+</dialog>
+<audio id="player" preload="auto"></audio>
+<script src="engine.js"></script>
+<script src="data.js"></script>
+<script src="voice-pack.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
