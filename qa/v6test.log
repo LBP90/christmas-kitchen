@@ -1,0 +1,34 @@
+PASS Catalogue 98 unique tasks; dependency graph rejects missing reference/cycle
+PASS Live fixture cannot fabricate Eve completion; nine rehearsal-only records
+PASS Eve only: day task cannot start; actual Eve step may record
+PASS Unvalidated food completion from system rejected; physical confirmation required
+PASS Early task expiry appears in common actions before planned slot
+PASS Only one active hands-on window; explicit switch pauses with remaining time
+PASS Paused overdue remains actionable until explicit extension or completion
+PASS Completion cannot bypass dependencies or cooking interval
+PASS Task extension does not move physical checks; rejects negative values
+PASS 2.5-minute custom timer and one-minute extension exact; no implicit completion
+PASS Earliest separate 1-minute timer before 30-minute work deadline
+PASS Timer validation: zero, negative, fraction of second, NaN, infinity, over-limit and early ack
+PASS Duplicate retry is idempotent; same ID different contents or stale revision rejected
+PASS Old upcoming alert invalidates on early start, expired alert invalidates after completion or extension
+PASS Known unsafe arrival remains unresolved, not recorded complete
+PASS Served starters removed from Ready/Held; stale holding action rejected
+PASS Mandatory skipped turn is marked missed, invalidates alert, requires explicit review
+PASS A skipped optional task is not counted as completed
+PASS Target change updates effective service time without editing task catalogue
+PASS Last valid forecast retained if new unsafe arrival blocks current forecast
+PASS Replay verifies state, corrupted snapshot or journal is rejected
+PASS Malformed migration retained as error; valid prototype migration preserves facts and raw backup
+PASS Two same-session clients cannot overwrite one another; rehearsal separate
+PASS George proposal is read-only, stale revision rejects; confirmed reply uses current clock
+PASS George unconfirmed or expired proposal cannot mutate
+PASS Canonical live session identity and no second live instance with different ID
+PASS George cannot change a stored proposal or bypass confirmation with a confirmed flag
+PASS Uncertain hot holding not cleared by positive reading; omitted dish removed
+PASS Final service blocks missed actions and due holding checks; explicit rehearsal reconciliation allows service
+PASS Forecast clock jumps do not expire a voice confirmation by themselves
+PASS Previously unsafe arrival requires explicit safe replacement rather than relabelling
+PASS Missing oven occupation and invented readiness fail closed during migration
+PASS Migrated legacy ready starters removed from holding view on service
+TOTAL 33 PASS 33 FAIL 0

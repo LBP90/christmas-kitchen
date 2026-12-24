@@ -1,0 +1,18 @@
+PASS All 4,242 indexed recordings and the one alias resolve exactly
+PASS All 98 named task identities, next and due; all 97 non-passive overdue routes
+PASS Every 1,440 minute-of-day utterance resolves
+PASS Every exact positive second duration up to 180 minutes resolves
+PASS Mismatched voice schedule or malformed clip manifest fails closed
+PASS Read-only forecast and priority reflect actual snapshot and do not mutate
+PASS Early work expiry uses named George warning; completing the task invalidates queued warning
+PASS Work extension invalidates obsolete overdue announcement
+PASS Custom timer 2.5 minutes uses exact duration fragments; expiry never implies completion
+PASS Stale, no-op, wrong-id and altered state cannot yield completion acknowledgement
+PASS Output alteration and session mismatch are rejected before playback
+PASS Unstarted/paused preparation and served/unsupported status never invent a voice reply
+PASS Full recipe and ingredients/method variants resolve for 13 recipes
+PASS Controller can confirm George proposal and then compose exact committed response; no reply before commit
+PASS Actual pack normalises and routes in existing POC 3.1 recorded mode
+PASS Upcoming notice retains absolute time while clock advances; expires at actual checkpoint
+PASS Relative timer replans at playback start, stays valid during speech, stops at expiry
+TOTAL 17 PASS 17 FAIL 0

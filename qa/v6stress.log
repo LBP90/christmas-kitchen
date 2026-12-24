@@ -1,0 +1,14 @@
+Completed 20 seeded runs; accepted events 5077
+Completed 40 seeded runs; accepted events 10236
+Completed 60 seeded runs; accepted events 15262
+Completed 80 seeded runs; accepted events 20388
+Completed 100 seeded runs; accepted events 25485
+Completed 120 seeded runs; accepted events 30600
+{
+  "runs": 120,
+  "passes": 120,
+  "failures": 0,
+  "transitions": 30600,
+  "expectedRejections": 1053,
+  "invariantAssertions": 122085
+}
