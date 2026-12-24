@@ -12,3 +12,82 @@ test('Holding checks start after readiness and no timer asserts safe temperature
 test('Changing service target moves service-relative tasks, not turkey checks',()=>{let s=base();K.apply(T,s,'turkeyin',625);let a=K.due(t('turkeycheck'),s),b=K.due(t('bread'),s);s.target+=10;assert.equal(K.due(t('turkeycheck'),s),a);assert.equal(K.due(t('bread'),s),b+10)});
 test('Engine rejects premature doneness checks, not just the UI',()=>{let s=base();K.apply(T,s,'turkeyin',625);K.apply(T,s,'foil',685);assert(!K.apply(T,s,'turkeycheck',764));assert(!K.done(s,'turkeycheck'));assert(K.apply(T,s,'turkeycheck',765));});
 console.log(tests+' engine tests passed');
+
+// Small deterministic fixtures isolate ETA mathematics from the 98-task menu.
+const make=(id,plan,dur,deps=[],other={})=>({id,plan,dur,deps,loc:'prep',...other});
+const chain=[make('prep',100,10),make('serve',100,3,['prep'])];
+test('ETA counts the remaining automatic countdown, not the whole task again',()=>{
+ let s=K.initial();s.taskWindows={prep:{anchor:100}};
+ assert.equal(K.forecast(chain,s,100).finish,113);
+ assert.equal(K.forecast(chain,s,105).finish,113);
+ assert.equal(K.forecast(chain,s,109).finish,113);
+ assert(!K.done(s,'prep'));
+ assert.equal(K.forecast(chain,s,110).finish,114);
+ assert.equal(K.forecast(chain,s,115).finish,119);
+});
+test('Actual early completion recovers time; extra time moves critical service later',()=>{
+ let s=K.initial();s.taskWindows={prep:{anchor:100}};
+ assert.equal(K.forecast(chain,s,104).finish,113);
+ let ext=K.clone(s);ext.workBudget={prep:5};
+ assert.equal(K.forecast(chain,ext,104).finish,118);
+ assert(K.apply(chain,s,'prep',104));assert.equal(K.forecast(chain,s,104).finish,107);
+});
+test('A noncritical delay in built-in slack does not shift service',()=>{
+ const ts=[make('prep',100,10),make('serve',130,3,['prep'])];
+ let s=K.initial();s.taskWindows={prep:{anchor:100}};s.workBudget={prep:5};
+ assert.equal(K.forecast(ts,s,104).finish,133);
+});
+test('Explicitly opened future preparation can use the time before its planned start',()=>{
+ const ts=[make('prep',110,10),make('serve',100,3,['prep'])];
+ let s=K.initial();s.taskWindows={prep:{anchor:100,selected:true}};
+ assert.equal(K.forecast(ts,s,104,{focusId:'prep'}).finish,113);
+});
+test('Two overlapping hands-on windows cannot earn twice the work credit',()=>{
+ const ts=[make('a',100,10),make('b',100,10),make('serve',100,3,['a','b'])];
+ let s=K.initial();s.taskWindows={a:{anchor:100},b:{anchor:100,selected:true}};
+ assert.equal(K.forecast(ts,s,105,{focusId:'b'}).finish,123);
+});
+test('Independent passive cooking/rest deadline does not consume chef time',()=>{
+ const ts=[make('load',100,1),make('work',101,10,['load']),make('rest',100,0,['load'],{rel:['load',5],auto:true}),make('serve',100,3,['rest','work'])];
+ let s=K.initial(),f=K.forecast(ts,s,100);
+ assert.equal(f.finish,114);assert.equal(f.steps.find(x=>x.id==='rest').end,106);
+ assert.equal(f.steps.find(x=>x.id==='work').end,111);
+});
+test('Forecast accounts for oven availability and minimum cooking durations',()=>{
+ let s=base();K.apply(T,s,'turkeyin',625);K.apply(T,s,'foil',685);let f=K.forecast(T,s,685);
+ let check=f.steps.find(x=>x.id==='turkeycheck'),out=f.steps.find(x=>x.id==='turkeyout'),heat=f.steps.find(x=>x.id==='bottom200');
+ assert(check.start>=765);assert(heat.start>=out.end);
+ K.apply(T,s,'turkeycheck',765,'extend',10);f=K.forecast(T,s,765);
+ assert(f.steps.find(x=>x.id==='turkeycheck').start>=775);
+});
+test('Holding workload counts without changing real food records',()=>{
+ let s=K.initial();s.ready.turkey=80;s.hold.turkey=80;
+ let f=K.forecast(chain,s,100);
+ assert.equal(f.finish,114);assert.equal(f.holdingChecks.length,1);assert.equal(s.hold.turkey,80);
+ s.ready.pastries=80;s.done.starters=90;assert(!K.holds(s,100).some(x=>x.hold==='pastries'));
+});
+test('Unresolved unsafe food produces no ETA; recorded service stays fixed',()=>{
+ let s=K.initial();s.unsafe.gammon=true;
+ assert.equal(K.forecast(chain,s,100).finish,null);
+ delete s.unsafe.gammon;s.done.serve=110;
+ assert.equal(K.forecast(chain,s,130).finish,110);
+});
+test('Full Christmas forecast does not mutate the real state',()=>{
+ let s=prep(K.initial());s.target=870;let snapshot=JSON.stringify(s),f=K.forecast(T,s,525);
+ assert(Number.isFinite(f.finish));assert.equal(f.remaining.length,0);assert.equal(JSON.stringify(s),snapshot);
+ console.log('  14:30 target; revised illustrative forecast:',f.finish,'minutes; holding checks:',f.holdingChecks.length);
+});
+console.log(tests+' total engine tests passed');
+test('Many overdue actions can be recorded and ETA remains finite throughout',()=>{
+ let s=prep(K.initial());s.target=870;let f=K.forecast(T,s,780);assert(Number.isFinite(f.finish));
+ for(const step of f.steps.slice(0,25)){
+  let t=T.find(x=>x.id===step.id);assert(K.apply(T,s,t.id,step.end,'complete',t.arrival?'chilled':undefined));
+  let next=K.forecast(T,s,step.end);assert(Number.isFinite(next.finish),JSON.stringify(next.blockers));
+ }
+});
+test('Forecast blocker exposes a reason and recovers on actual resolution',()=>{
+ const s=K.initial();s.unsafe.turkey=true;
+ const f=K.forecast(chain,s,100);assert.equal(f.finish,null);assert(f.blockers.some(b=>b.id==='turkey'));
+ delete s.unsafe.turkey;assert.equal(K.forecast(chain,s,100).finish,113);
+});
+console.log(tests+' total including forecast recovery tests passed');
