@@ -9,13 +9,14 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="stylesheet" href="styles.css">
-<title>Christmas Kitchen · Beta 5.2.2</title>
+<title>Christmas Kitchen · Beta 5.3</title>
 </head>
 <body>
 
 <div id="status"></div><div id="feedback" role="status" aria-live="polite" hidden></div>
 <div id="alert-strip" class="alert-strip" hidden></div>
 <div id="announce" class="sr" role="status" aria-live="polite" aria-atomic="true"></div>
+<section id="george-control" aria-label="George voice controls"><button id="george-toggle">Enable George listening</button> <button id="george-talk">Talk</button> <span id="george-state" role="status">Off</span><details><summary>George conversation</summary><p id="george-reply" aria-live="polite"></p><form id="george-form"><input id="george-text" aria-label="Type a command" autocomplete="off"><button>Ask</button></form></details></section>
 <main id="main" tabindex="-1" aria-label="Current screen"></main>
 <section id="audio-bar" class="audio-bar" aria-label="Audio controls" hidden></section>
 <nav id="nav" aria-label="Main navigation">
@@ -36,5 +37,7 @@
 <script src="data.js"></script>
 <script src="voice-pack.js"></script>
 <script src="app.js"></script>
+<script src="george-parser.js"></script>
+<script src="george-voice.js"></script>
 </body>
 </html>
